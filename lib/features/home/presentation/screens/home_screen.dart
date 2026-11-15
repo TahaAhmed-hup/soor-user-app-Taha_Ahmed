@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
@@ -7,7 +7,7 @@ import 'package:soor_user_app/core/routes/app_routes.dart';
 import 'package:soor_user_app/core/widgets/basic_app_bar.dart';
 import 'package:soor_user_app/features/auth/presentation/widgets/app_header.dart';
 import 'package:soor_user_app/features/home/data/mock_data.dart';
-import 'package:soor_user_app/features/home/presentation/widgets/current_booking_card.dart';
+import 'package:soor_user_app/core/widgets/custom_booking_card.dart';
 import 'package:soor_user_app/features/home/presentation/widgets/custom_offer_banner.dart';
 import 'package:soor_user_app/features/home/presentation/widgets/customer_review_card.dart';
 import 'package:soor_user_app/features/home/presentation/widgets/section_header.dart';
@@ -84,9 +84,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   children: [
                     SectionHeader(title: 'الحجز الحالى'),
                     SizedBox(height: 12.h),
-                    CurrentBookingCard(
-                      booking: MockData.currentBooking,
-                      onreview: () {},
+                    CustomBookingCard(
+                      booking: MockData.bookings[2],
+                      onReview: () {},
                     ),
                   ],
                 ),

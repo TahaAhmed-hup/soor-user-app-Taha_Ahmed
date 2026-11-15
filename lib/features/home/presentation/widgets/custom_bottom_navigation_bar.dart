@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:soor_user_app/core/const/app_icons.dart';
 import 'package:soor_user_app/core/themes/colors/app_colors.dart';
 
