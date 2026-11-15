@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:soor_user_app/core/routes/app_router.dart';
 import 'package:soor_user_app/core/themes/theme/app_theme.dart';
 
@@ -21,12 +20,7 @@ class MainApp extends StatelessWidget {
         supportedLocales: [Locale('ar'), Locale('en')],
         debugShowCheckedModeBanner: false,
         theme: AppTheme.appTheme,
-        localizationsDelegates: const [
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-        ],
-        
+        localizationsDelegates: GlobalMaterialLocalizations.delegates,
       ),
     );
   }
