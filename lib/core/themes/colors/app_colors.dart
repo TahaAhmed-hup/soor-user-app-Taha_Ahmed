@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+
+
+import 'package:material_ui/material_ui.dart';
 
 class AppColors {
   static const primaryColor = Color(0xff9E6A00);
@@ -18,4 +20,9 @@ class AppColors {
 
   static const Color occasionsStartColor = Color(0xFF007AA2);
   static const Color occasionsEndColor = Color(0xFF00394C);
+
+  static const Color bookingAcceptedColor = occasionsEndColor;
+  static const Color bookingArrivedColor  = Color(0xFFDC6803);
+  static const Color bookingCompletedColor  = Color(0xFF039855);
+
 }

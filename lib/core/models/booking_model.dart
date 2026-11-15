@@ -1,6 +1,8 @@
+import 'package:soor_user_app/core/enums/booking_status.dart';
+
 class BookingModel {
   final String bookingNumber;
-  final String status;
+  final BookingStatus status;
   final String time;
   final String price;
   final String currency;

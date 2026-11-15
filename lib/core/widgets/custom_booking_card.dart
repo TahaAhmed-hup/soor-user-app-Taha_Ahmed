@@ -1,22 +1,21 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:soor_user_app/core/enums/booking_status.dart';
 import 'package:soor_user_app/core/themes/colors/app_colors.dart';
-import 'package:soor_user_app/features/home/models/booking_model.dart';
+import 'package:soor_user_app/core/models/booking_model.dart';
+import 'package:soor_user_app/features/orders/presentation/extensions/booking_status_extension.dart';
 
-class CurrentBookingCard extends StatelessWidget {
+class CustomBookingCard extends StatelessWidget {
   final BookingModel booking;
-  final VoidCallback? onreview;
+  final VoidCallback? onReview;
 
-  const CurrentBookingCard({super.key, required this.booking, this.onreview});
+  const CustomBookingCard({super.key, required this.booking, this.onReview});
 
   @override
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
-      padding: EdgeInsets.symmetric(
-        horizontal: 16.w,
-        vertical: 16.h
-      ),
+      padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 16.h),
       decoration: BoxDecoration(
         color: AppColors.appBarColor,
         borderRadius: BorderRadius.circular(12.r),
@@ -33,10 +32,10 @@ class CurrentBookingCard extends StatelessWidget {
               Container(
                 padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 4.h),
                 decoration: BoxDecoration(
-                  color: Color(0xFF039855),
+                  color: booking.status.color,
                   borderRadius: BorderRadius.circular(20.r),
                 ),
-                child: Text(booking.status, style: TextStyle(fontSize: 14.sp)),
+                child: Text(booking.status.title, style: TextStyle(fontSize: 14.sp)),
               ),
             ],
           ),
@@ -55,16 +54,21 @@ class CurrentBookingCard extends StatelessWidget {
               ),
               Text(
                 booking.time,
-                style: TextStyle(color: AppColors.appTextSecoundryColor, fontSize: 14.sp),
+                style: TextStyle(
+                  color: AppColors.appTextSecoundryColor,
+                  fontSize: 14.sp,
+                ),
               ),
             ],
           ),
           SizedBox(height: 10.h),
 
+          if(booking.status == BookingStatus.completed)...[
+            SizedBox(height: 10.h,),
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: InkWell(
-              onTap: onreview,
+              onTap: onReview,
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
@@ -73,11 +77,16 @@ class CurrentBookingCard extends StatelessWidget {
                     style: TextStyle(color: Color(0XFF2D9EC4), fontSize: 14.sp),
                   ),
                   SizedBox(width: 8.w),
-                  Icon(Icons.arrow_forward_ios, color: Color(0XFF2D9EC4), size: 14.w),
+                  Icon(
+                    Icons.arrow_forward_ios,
+                    color: Color(0XFF2D9EC4),
+                    size: 14.w,
+                  ),
                 ],
               ),
             ),
           ),
+          ],
         ],
       ),
     );

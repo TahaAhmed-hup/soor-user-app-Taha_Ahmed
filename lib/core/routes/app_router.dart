@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:soor_user_app/core/routes/app_routes.dart';
 import 'package:soor_user_app/features/auth/data/models/otp_arguments.dart';
