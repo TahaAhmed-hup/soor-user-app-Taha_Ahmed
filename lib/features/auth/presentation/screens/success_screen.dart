@@ -1,6 +1,8 @@
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:soor_user_app/core/const/app_images.dart';
+import 'package:soor_user_app/core/routes/app_routes.dart';
 import 'package:soor_user_app/core/themes/colors/app_colors.dart';
 import 'package:soor_user_app/core/widgets/basic_app_button.dart';
 
@@ -49,7 +51,9 @@ class SuccessScreen extends StatelessWidget {
                 ),
               ),
               BasicAppButton(
-                onPressed: () {},
+                onPressed: () {
+                  context.go(AppRoutes.home);
+                },
                 title: 'الى الرئيسية',
                 width: double.infinity,
               ),
