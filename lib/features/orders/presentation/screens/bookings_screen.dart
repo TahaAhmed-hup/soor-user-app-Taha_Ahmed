@@ -1,7 +1,10 @@
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:soor_user_app/core/routes/app_routes.dart';
 import 'package:soor_user_app/core/widgets/basic_app_bar.dart';
 import 'package:soor_user_app/core/widgets/custom_booking_card.dart';
+import 'package:soor_user_app/core/widgets/rate_bottom_sheet.dart';
 import 'package:soor_user_app/features/home/data/mock_data.dart';
 
 class BookingsScreen extends StatefulWidget {
@@ -32,7 +35,13 @@ class _BookingsScreenState extends State<BookingsScreen> {
               itemBuilder: (context, index) {
                 return CustomBookingCard(
                   booking: MockData.bookings[index],
-                  onReview: () {},
+                  onTap: (){
+                    context.push(
+                      AppRoutes.bookingTracking,
+                      extra: MockData.bookings[index]
+                    );
+                  },
+                  onReview: ()=>showRateBottomSheet(context),
                 );
               },
             ),
