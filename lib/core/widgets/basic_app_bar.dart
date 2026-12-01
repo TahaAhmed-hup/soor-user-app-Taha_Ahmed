@@ -1,5 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
+import 'package:soor_user_app/core/themes/colors/app_colors.dart';
 
 class BasicAppBar extends StatelessWidget implements PreferredSizeWidget {
   static const double _defaultHeight = 58;
@@ -55,16 +56,20 @@ class BasicAppBar extends StatelessWidget implements PreferredSizeWidget {
           leading ??
           (hideBack
               ? null
-              : IconButton(
-                  icon: const Icon(
-                    Icons.arrow_back_sharp,
-                    color: Colors.white,
-                    size: 20,
+              : CircleAvatar(
+                radius: 18,
+                backgroundColor: AppColors.inputFillColor,
+                child: IconButton(
+                    icon: const Icon(
+                      Icons.arrow_back_sharp,
+                      color: Colors.white,
+                      size: 20,
+                    ),
+                    onPressed: () {
+                      if (context.canPop()) context.pop();
+                    },
                   ),
-                  onPressed: () {
-                    if (context.canPop()) context.pop();
-                  },
-                )),
+              )),
     );
   }
 

@@ -6,12 +6,14 @@ class BookingModel {
   final String time;
   final String price;
   final String currency;
+  final String paymentMethod;
 
   const BookingModel({
     required this.bookingNumber,
     required this.status,
     required this.time,
     required this.price,
-    required this.currency,
+    required this.currency, 
+     this.paymentMethod = 'visa',
   });
 }
