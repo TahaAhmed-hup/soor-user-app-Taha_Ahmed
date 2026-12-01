@@ -35,6 +35,7 @@ class MockData {
       time: 'اليوم 8:00 م الى 11:00 م',
       price: '1600',
       currency: 'ريال',
+      paymentMethod: 'visa'
     ),
 
     BookingModel(
@@ -43,6 +44,7 @@ class MockData {
       time: 'اليوم 8:00 م الى 11:00 م',
       price: '1600',
       currency: 'ريال',
+      paymentMethod: 'apple'
     ),
     BookingModel(
       bookingNumber: '#12336455',
@@ -50,6 +52,7 @@ class MockData {
       time: 'اليوم 8:00 م الى 11:00 م',
       price: '1600',
       currency: 'ريال',
+      paymentMethod: 'mada'
     ),
   ];
   static const List<ReviewModel> reviews = [

@@ -4,7 +4,9 @@ import 'package:flutter_svg/svg.dart';
 import 'package:go_router/go_router.dart';
 import 'package:soor_user_app/core/const/app_icons.dart';
 import 'package:soor_user_app/core/routes/app_routes.dart';
+import 'package:soor_user_app/core/themes/colors/app_colors.dart';
 import 'package:soor_user_app/core/widgets/basic_app_bar.dart';
+import 'package:soor_user_app/core/widgets/rate_bottom_sheet.dart';
 import 'package:soor_user_app/features/auth/presentation/widgets/app_header.dart';
 import 'package:soor_user_app/features/home/data/mock_data.dart';
 import 'package:soor_user_app/core/widgets/custom_booking_card.dart';
@@ -12,6 +14,7 @@ import 'package:soor_user_app/features/home/presentation/widgets/custom_offer_ba
 import 'package:soor_user_app/features/home/presentation/widgets/customer_review_card.dart';
 import 'package:soor_user_app/features/home/presentation/widgets/section_header.dart';
 import 'package:soor_user_app/features/home/presentation/widgets/service_circle.dart';
+import 'package:soor_user_app/features/notifications/data/mock_notifications.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -36,13 +39,34 @@ class _HomeScreenState extends State<HomeScreen> {
             padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 2.h),
             child: Container(
               decoration: BoxDecoration(
-                color: Colors.grey.withValues(alpha: 0.12),
-                border: Border.all(color: Colors.grey.withValues(alpha: 0.12)),
+                color: AppColors.inputFillColor,
                 borderRadius: BorderRadius.circular(30.r),
               ),
               child: IconButton(
-                onPressed: () {},
-                icon: SvgPicture.asset(AppIcons.notification, width: 20.w),
+                onPressed: () {
+                  context.push(AppRoutes.notifications);
+                },
+                icon: Stack(
+                  clipBehavior: Clip.none,
+                  children: [
+                    SvgPicture.asset(AppIcons.notification, width: 20.w),
+                    if (MockNotifications.notifications.any(
+                      (notification) => notification.isUnread,
+                    ))
+                      Positioned(
+                        top: -3.h,
+                        right: -3.h,
+                        child: Container(
+                          width: 8.w,
+                          height: 8.h,
+                          decoration: BoxDecoration(
+                            color: Colors.red,
+                            shape: BoxShape.circle,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -72,7 +96,12 @@ class _HomeScreenState extends State<HomeScreen> {
                         ...MockData.services.map(
                           (service) => Padding(
                             padding: EdgeInsets.only(left: 16.w),
-                            child: ServiceCircle(service: service),
+                            child: ServiceCircle(
+                              service: service,
+                              onTap: service.name == 'طلب فرد'
+                                  ? () => context.push(AppRoutes.chooseLocation)
+                                  : null,
+                            ),
                           ),
                         ),
                       ],
@@ -86,7 +115,7 @@ class _HomeScreenState extends State<HomeScreen> {
                     SizedBox(height: 12.h),
                     CustomBookingCard(
                       booking: MockData.bookings[2],
-                      onReview: () {},
+                      onReview: () => showRateBottomSheet(context),
                     ),
                   ],
                 ),

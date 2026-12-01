@@ -32,14 +32,11 @@ class ServiceCircle extends StatelessWidget {
               height: 22.h,
               colorFilter: ColorFilter.mode(Colors.white, BlendMode.srcIn),
             ),
-            SizedBox(height: 8.h,),
+            SizedBox(height: 8.h),
             Text(
               service.name,
-              style: TextStyle(
-                fontSize: 15.sp,
-                fontWeight: FontWeight.w500
-              ),
-            )
+              style: TextStyle(fontSize: 15.sp, fontWeight: FontWeight.w500),
+            ),
           ],
         ),
       ),
